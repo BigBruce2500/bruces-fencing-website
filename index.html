@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bruce's Fencing provides professional fencing services in Oroville, CA and Butte County, including residential fencing, ranch fencing, custom gates, fence repairs, and free estimates." />
+  <meta name="keywords" content="fencing Oroville CA, fence company Butte County, fence contractor Oroville, ranch fencing Oroville, residential fencing Oroville, custom gates Oroville, fence repairs Oroville" />
+  <meta name="author" content="Bruce's Fencing" />
+
+  <title>Fence Company in Oroville CA | Bruce's Fencing | Butte County Fencing</title>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Bruce's Fencing",
+  "image": "https://brucesfencing.com/images/hero-main.jpeg",
+  "telephone": "+19162481715",
+  "email": "brucesfencing@gmail.com",
+  "url": "https://brucesfencing.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Oroville",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Oroville CA",
+    "Chico CA",
+    "Paradise CA",
+    "Gridley CA",
+    "Butte County CA",
+    "Yuba County CA"
+  ],
+  "description": "Bruce's Fencing provides residential fencing, ranch fencing, custom gates, fence repairs, and free estimates in Oroville, CA and surrounding areas."
+}
+  </script>
+
+  <!-- Tailwind CSS (utility classes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Oswald (display/headings) + Source Sans 3 (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind custom theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            green: {
+              950: '#1a3a1a',
+              900: '#1e4620',
+              800: '#2d6a2d',
+              700: '#3a7d3a',
+              600: '#4a9a4a',
+              100: '#dcf0dc',
+              50:  '#f0f8f0',
+            },
+            charcoal: '#1c1c1c',
+            offwhite: '#f5f4f0',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            body: ['Source Sans 3', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Shared site styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-charcoal">
+
+
+  <!-- ==========================================================
+       STICKY NAVBAR
+       Fixed to the top; gains a shadow class via JS on scroll.
+       ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-5 flex items-center justify-between h-16 md:h-20">
+
+      <!-- Logo — links back to the top of this page -->
+      <a href="#hero" class="flex items-center gap-3 flex-shrink-0">
+        <img
+          src="/images/main-logo.png"
+          alt="Bruce's Fencing Logo"
+          class="h-20 md:h-24 w-auto object-contain"
+          onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block'"
+        />
+        <!-- Fallback text if logo image fails to load -->
+        <span id="logo-text" class="hidden font-display text-xl text-green-900 tracking-wide">
+          BRUCE'S <span class="text-charcoal">FENCING</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (hidden on mobile) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide uppercase text-charcoal">
+        <a href="#services"    class="nav-link pb-0.5">Services</a>
+        <a href="#about"       class="nav-link pb-0.5">About</a>
+        <a href="#area"        class="nav-link pb-0.5">Service Area</a>
+        <a href="contact.html" class="nav-link pb-0.5">Contact</a>
+        <a href="tel:9162481715"
+           class="ml-2 bg-green-900 text-white px-5 py-2.5 rounded font-display text-base tracking-wider hover:bg-green-800 transition-colors">
+          ☎ 916-248-1715
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button (visible only on small screens) -->
+      <button id="menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded focus:outline-none">
+        <svg id="icon-open"  class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu (toggled by script.js) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-5 py-4 flex flex-col gap-4 text-sm font-semibold uppercase tracking-wide text-charcoal">
+      <a href="#services"    class="hover:text-green-800" onclick="closeMobileMenu()">Services</a>
+      <a href="#about"       class="hover:text-green-800" onclick="closeMobileMenu()">About</a>
+      <a href="#area"        class="hover:text-green-800" onclick="closeMobileMenu()">Service Area</a>
+      <a href="contact.html" class="hover:text-green-800" onclick="closeMobileMenu()">Contact</a>
+      <a href="tel:9162481715"
+         class="bg-green-900 text-white text-center py-3 rounded font-display tracking-wider hover:bg-green-800 transition-colors">
+        ☎ Call Now – 916-248-1715
+      </a>
+    </div>
+  </header>
+
+
+  <!-- ==========================================================
+     HERO SECTION
+     Full-screen with a background photo, dark overlay, and
+     two CTA buttons. The clip-diagonal class cuts the bottom
+     edge at an angle (see styles.css).
+     ========================================================== -->
+<section id="hero" class="relative min-h-screen flex items-center clip-diagonal overflow-hidden">
+
+  <!-- Background photo -->
+  <div class="absolute inset-0">
+    <img
+      src="/images/hero-main-goats.jpg"
+      alt="Fencing background"
+      class="w-full h-full object-cover"
+    />
+  </div>
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/20"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/5"></div>
+
+
+  <!-- Hero content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-5 pt-24 pb-36 md:pb-48">
+    <div class="max-w-2xl">
+      <span class="inline-block font-display tracking-[0.2em] text-green-400 text-sm uppercase mb-4">
+        Oroville, CA &amp; Surrounding Areas
+      </span>
+
+      <h1 class="font-display text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+        Quality Fencing.<br />
+        <span class="text-green-400">Done Right.</span>
+      </h1>
+
+      <p class="text-gray-200 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+        From ranch fencing to custom gates, Bruce's Fencing delivers expert craftsmanship and dependable service for every project, big or small.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="contact.html"
+           class="btn-cta-pulse bg-green-600 hover:bg-green-500 text-white font-display text-lg tracking-wider px-8 py-4 rounded transition-colors text-center">
+          Get a Free Estimate
+        </a>
+
+        <a href="tel:9162481715"
+           class="border-2 border-white text-white hover:bg-white hover:text-green-950 font-display text-lg tracking-wider px-8 py-4 rounded transition-colors text-center">
+          ☎ 916-248-1715
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ==========================================================
+       TRUST BAR
+       Three quick selling points displayed just below the hero.
+       ========================================================== -->
+  <section class="bg-green-900 text-white py-6">
+    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-display text-2xl tracking-wide text-green-300">FREE</span>
+        <span class="text-sm text-gray-200 uppercase tracking-widest">Estimates</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-display text-2xl tracking-wide text-green-300">LOCAL</span>
+        <span class="text-sm text-gray-200 uppercase tracking-widest">Family Business</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-display text-2xl tracking-wide text-green-300">CUSTOM</span>
+        <span class="text-sm text-gray-200 uppercase tracking-widest">Solutions</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+     SERVICES
+     Six cards: five service types + one "not sure?" CTA card.
+     ========================================================== -->
+<section id="services" class="py-20 md:py-28 bg-offwhite">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <span class="font-display text-green-700 tracking-[0.18em] uppercase text-sm">What We Do</span>
+      <h2 class="font-display text-4xl md:text-5xl text-charcoal mt-2 mb-4">Our Services</h2>
+      <div class="h-1 w-16 bg-green-700 mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Permanent Rotational Grazing -->
+      <div class="service-card bg-white rounded-lg overflow-hidden shadow-sm reveal">
+        <img src="/images/permgrazing.jpeg"
+             alt="Permanent Rotational Grazing" class="w-full h-48 object-cover" />
+        <div class="p-6">
+          <div class="w-10 h-1 bg-green-700 mb-3"></div>
+          <h3 class="font-display text-xl text-charcoal mb-2">Permanent Rotational Grazing</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Long-lasting fencing systems designed to help manage pasture rotation, livestock movement, and grazing efficiency.
+          </p>
+        </div>
+      </div>
+
+      <!-- Temporary Grazing -->
+      <div class="service-card bg-white rounded-lg overflow-hidden shadow-sm reveal">
+        <img src="/images/tempgrazing.jpg"
+             alt="Temporary Grazing" class="w-full h-48 object-cover" />
+        <div class="p-6">
+          <div class="w-10 h-1 bg-green-700 mb-3"></div>
+          <h3 class="font-display text-xl text-charcoal mb-2">Temporary Grazing</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Flexible temporary fencing solutions for rotational grazing, livestock management, and short-term pasture control.
+          </p>
+        </div>
+      </div>
+
+      <!-- Temporary Construction Fencing -->
+      <div class="service-card bg-white rounded-lg overflow-hidden shadow-sm reveal">
+        <img src="/images/temp-fence.jpg"
+             alt="Temporary Construction Fencing" class="w-full h-48 object-cover" />
+        <div class="p-6">
+          <div class="w-10 h-1 bg-green-700 mb-3"></div>
+          <h3 class="font-display text-xl text-charcoal mb-2">Temporary Construction Fencing</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Fast, reliable temporary fencing for construction sites, job sites, and areas that need short-term security or access control.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ranch Fencing -->
+      <div class="service-card bg-white rounded-lg overflow-hidden shadow-sm reveal">
+        <img src="/images/ranch-fence.jpg"
+             alt="Ranch Fencing" class="w-full h-48 object-cover" />
+        <div class="p-6">
+          <div class="w-10 h-1 bg-green-700 mb-3"></div>
+          <h3 class="font-display text-xl text-charcoal mb-2">Ranch Fencing</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Durable, practical fencing built for agricultural and rural properties. We install wood, pipe, wire, and split-rail fence lines that last for years.
+          </p>
+        </div>
+      </div>
+
+      <!-- Repairs -->
+      <div class="service-card bg-white rounded-lg overflow-hidden shadow-sm reveal">
+        <img src="/images/fence-repair.jpg"
+             alt="Fence Repairs" class="w-full h-48 object-cover" />
+        <div class="p-6">
+          <div class="w-10 h-1 bg-green-700 mb-3"></div>
+          <h3 class="font-display text-xl text-charcoal mb-2">Repairs</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Don't let a damaged fence be a safety hazard. We repair all fence types — broken posts, damaged panels, sagging gates — quickly and affordably.
+          </p>
+        </div>
+      </div>
+
+      <!-- Not Sure CTA -->
+      <div class="service-card bg-green-900 rounded-lg overflow-hidden shadow-sm reveal flex flex-col justify-center items-center text-center p-8">
+        <h3 class="font-display text-2xl text-white mb-3">Not Sure What You Need?</h3>
+        <p class="text-green-200 text-sm mb-6 leading-relaxed">
+          We'll walk your property, assess your needs, and recommend the best solution, all completely free.
+        </p>
+        <a href="contact.html"
+           class="bg-white text-green-900 font-display tracking-wider px-6 py-3 rounded hover:bg-green-50 transition-colors">
+          Request Free Estimate
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- ==========================================================
+       ABOUT / WHY CHOOSE US
+       Two-column layout: photo on one side, text + bullet points
+       on the other. Columns swap order on mobile.
+       ========================================================== -->
+  <section id="about" class="py-20 md:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-14 items-center">
+
+      <!-- Photo column (shown second on mobile, first on desktop) -->
+      <div class="reveal order-2 md:order-1">
+        <!-- REPLACE: swap with a photo of Bruce, the team, or a completed job site -->
+        <img
+          src="/images/hero-pic.jpeg"
+          alt="Bruce's Fencing crew at work"
+          class="rounded-lg w-full h-80 md:h-[420px] object-cover shadow-lg"
+        />
+      </div>
+
+      <!-- Text column -->
+      <div class="reveal order-1 md:order-2">
+        <span class="font-display text-green-700 tracking-[0.18em] uppercase text-sm">About Us</span>
+        <h2 class="font-display text-4xl md:text-5xl text-charcoal mt-2 mb-5">Why Choose Bruce's Fencing?</h2>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Bruce's Fencing is a locally owned and operated fencing company serving Oroville, CA and the surrounding communities. We're new to the business — but not to the work. Every project gets the full attention it deserves, from the first call to the final board.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-8">
+          We believe in straight talk, honest pricing, and showing up on time. Whether you're fencing a small backyard or a sprawling ranch, we treat every job with the same commitment to quality.
+        </p>
+        <!-- Checklist of selling points -->
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold text-xs">✓</span>
+            Transparent, upfront pricing — no hidden fees
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold text-xs">✓</span>
+            Free on-site estimates for every job
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold text-xs">✓</span>
+            Custom solutions built around your property and budget
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold text-xs">✓</span>
+            Locally owned — we live and work in this community
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-800 font-bold text-xs">✓</span>
+            Reliable scheduling and clear communication throughout
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       SERVICE AREA
+       Dark green section with a bullet list of cities served
+       and a placeholder for a Google Maps embed.
+       ========================================================== -->
+  <section id="area" class="py-20 md:py-28 bg-green-950 text-white">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Text / city list column -->
+    <div class="reveal">
+      <span class="font-display text-green-400 tracking-[0.18em] uppercase text-sm">Where We Work</span>
+      <h2 class="font-display text-4xl md:text-5xl mt-2 mb-5">Service Area</h2>
+
+      <p class="text-gray-300 leading-relaxed mb-6">
+        We're based in Oroville, CA and serve homeowners, ranchers, and businesses throughout Butte County and beyond. If you're not sure whether we cover your area, just give us a call — we're happy to help.
+      </p>
+
+      <ul class="grid grid-cols-2 gap-3 text-sm text-gray-200 mb-4">
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Oroville, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Chico, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Paradise, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Gridley, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Marysville, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-400">▸</span> Yuba City, CA</li>
+      </ul>
+
+      <p class="text-green-300 text-sm font-semibold mb-8">
+        Also serving nearby communities throughout Butte County and surrounding areas.
+      </p>
+
+      <a href="contact.html"
+         class="inline-block bg-green-600 hover:bg-green-500 text-white font-display tracking-wider px-7 py-3.5 rounded transition-colors">
+        Contact Us Today
+      </a>
+    </div>
+  
+
+   <!-- Map column -->
+<div class="reveal">
+  <div class="rounded-lg overflow-hidden shadow-2xl bg-green-900 h-72 md:h-96">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d785597.5707612796!2d-122.23246087003736!3d39.72301397039011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809cd6015b7e73ab%3A0x856e36710c15f993!2sButte%20County%2C%20CA!5e0!3m2!1sen!2sus!4v1784685974312!5m2!1sen!2sus"
+      width="100%"
+      height="100%"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+</div>
+</section>
+
+  <!-- ==========================================================
+       CTA BANNER
+       Full-width angled green banner with two action buttons.
+       ========================================================== -->
+  <section class="py-16 bg-green-700 clip-diagonal-top">
+    <div class="max-w-3xl mx-auto px-5 text-center text-white reveal">
+      <h2 class="font-display text-3xl md:text-5xl mb-4">Ready to Start Your Project?</h2>
+      <p class="text-green-100 text-lg mb-8">
+        Get in touch today for a free, no-obligation estimate. We'll come out, assess your property, and give you a fair, detailed quote.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="contact.html"
+           class="bg-white text-green-900 font-display text-lg tracking-wider px-8 py-4 rounded hover:bg-green-50 transition-colors">
+          Request Free Estimate
+        </a>
+        <a href="tel:9162481715"
+           class="border-2 border-white text-white font-display text-lg tracking-wider px-8 py-4 rounded hover:bg-green-600 transition-colors">
+          ☎ Call 916-248-1715
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+     FOOTER
+     Three-column layout: branding, quick links, contact info.
+     ========================================================== -->
+<footer class="bg-charcoal text-gray-400 py-12">
+  <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-16">
+
+    <!-- Brand column -->
+    <div class="flex flex-col items-start">
+      <div class="bg-white rounded-lg p-3 mb-5 inline-block">
+        <img
+          src="/images/main-logo.png"
+          alt="Bruce's Fencing Logo"
+          class="h-14 md:h-16 w-auto object-contain"
+        />
+      </div>
+
+      <p class="text-sm leading-relaxed text-gray-300 max-w-sm">
+        Quality fencing for homes, ranches, and everything in between.<br>
+        Oroville, CA &amp; Surrounding Areas.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="font-display text-white text-lg tracking-wide mb-4">
+        Quick Links
+      </h4>
+
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a href="#services" class="hover:text-white transition-colors">
+            Services
+          </a>
+        </li>
+
+        <li>
+          <a href="#about" class="hover:text-white transition-colors">
+            About Us
+          </a>
+        </li>
+
+        <li>
+          <a href="#area" class="hover:text-white transition-colors">
+            Service Area
+          </a>
+        </li>
+
+        <li>
+          <a href="contact.html" class="hover:text-white transition-colors">
+            Contact &amp; Estimate
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-display text-white text-lg tracking-wide mb-4">
+        Contact Us
+      </h4>
+
+      <ul class="space-y-3 text-sm">
+        <li>
+          <a href="tel:9162481715"
+             class="hover:text-white transition-colors flex items-center gap-2">
+            ☎ 916-248-1715
+          </a>
+        </li>
+
+        <li>
+          <a href="mailto:brucesfencing@gmail.com"
+             class="hover:text-white transition-colors flex items-center gap-2">
+            ✉ brucesfencing@gmail.com
+          </a>
+        </li>
+
+        <li class="flex items-center gap-4 pt-2">
+          <a href="https://www.facebook.com/profile.php?id=61570959304081"
+             target="_blank"
+             rel="noopener"
+             class="hover:text-white transition-colors">
+            Facebook
+          </a>
+
+          <a href="https://www.instagram.com/brucesfencing"
+             target="_blank"
+             rel="noopener"
+             class="hover:text-white transition-colors">
+            Instagram
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="max-w-6xl mx-auto px-5 mt-10 pt-6 border-t border-gray-700 text-xs text-gray-600 flex flex-col sm:flex-row justify-between gap-2">
+    <span>© 2026 Bruce's Fencing LLC. All rights reserved.</span>
+    <span>Oroville, CA &amp; Surrounding Areas</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
